@@ -1,0 +1,41 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: schedule-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: schedule_user
+      POSTGRES_PASSWORD: "0907"
+      POSTGRES_DB: schedule_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - schedule-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schedule_user -d schedule_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  app:
+    build:
+      context: .
+    container_name: schedule-app
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./static:/app/static
+    networks:
+      - schedule-net
+
+volumes:
+  pgdata:
+
+networks:
+  schedule-net:
+    driver: bridge

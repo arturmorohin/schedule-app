@@ -1,0 +1,21 @@
+# Виртуальное окружение Python
+venv/
+.venv/
+
+# Кэш Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Временные файлы curl и отладки
+curl_response
+curl_response/
+
+# Docker volumes (данные БД — не хранить в git)
+local-postgres/data/
+
+# Логи
+*.log
+
+# Переменные окружения (если появятся)
+.env

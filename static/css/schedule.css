@@ -1,0 +1,127 @@
+body {min-width:1920px; margin: 0 auto; }
+ 
+        table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: max-content; }
+        th, td { 
+            border: 1px solid #6b7280 !important; 
+            text-align: center; 
+            vertical-align: middle; 
+            word-wrap: break-word; 
+            padding: auto 4px;
+	
+        }
+ 
+        thead {
+	    position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #f8fafc;
+        }
+ 
+        thead th {
+            background: #f8fafc !important;
+            position: sticky;
+            top: 0;
+            z-index: 71;
+            border-bottom: 1px solid #6b7280 !important;
+        }
+        /* Столбик «День» — прибит к левому краю при горизонтальном скролле */
+        .col-day { 
+            position: sticky;
+            left: 0; 
+            background-color: #f3f4f6 !important; 
+            z-index: 82 !important;
+            width: 48px;
+            min-width: 48px;
+        }
+        /* Столбик «№ пары» — прибит следом за столбиком «День» (left = ширина col-day) */
+        .col-period { 
+            position: sticky; 
+            left: 48px; 
+            background-color: #f3f4f6 !important; 
+            z-index: 81 !important;
+            width: 52px;
+            min-width: 52px;
+        }
+
+        /* В шапке sticky-ячейки получают ещё более высокий z-index,
+           чтобы не уходить под обычные th при скролле вверх */
+        thead th.col-day    { z-index: 82 !important; }
+        thead th.col-period { z-index: 81 !important; }
+
+        /* Ячейка тела таблицы для дня: вертикальный текст снизу вверх */
+        .day-cell { 
+            text-align: center;
+            vertical-align: middle;
+            padding: 4px 2px !important;
+        }
+        /* Внутренний контейнер вертикального текста */
+        .day-cell-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 3px;
+        }
+        .day-name-text {
+            writing-mode: vertical-lr;
+            transform: rotate(180deg);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            color: #111827;
+            letter-spacing: 0.03em;
+        }
+        .day-date-text {
+            writing-mode: vertical-lr;
+            transform: rotate(180deg);
+            font-size: 10px;
+            color: #6b7280;
+        }
+
+        /* Модалки должны перекрывать sticky-колонки (z-index 82) */
+        #crud-modal, #save-template-modal { z-index: 200 !important; }
+ 
+        .col-subject { width: 175px; min-width: 175px; }
+        .col-room { width: 58px; min-width: 58px; }
+ 
+        .tpl-btn { transition: all 0.15s; }
+        .tpl-btn.has-data { box-shadow: inset 0 0 0 2px #16a34a; }
+ 
+        #page-wrap {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 1rem;
+            box-sizing: border-box;
+            gap: 0.75rem;
+        }
+ 
+        #table-wrap {
+            flex: 1 1 0;
+            min-height: 0;
+            overflow: auto;
+            background: white;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            padding: 1.5rem;
+        }
+
+
+        #main-row {
+            display: flex;
+            gap: 1.5rem;
+            flex: 1 1 0;
+            min-height: 0;
+        }
+
+        #left-panel {
+            width: 280px;
+            flex-shrink: 0;
+            overflow-y: auto;
+            background: white;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            padding: 1.25rem;
+        }
+
