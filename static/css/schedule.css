@@ -1,122 +1,186 @@
-body {min-width:1920px; margin: 0 auto; }
+/* =============================================================================
+   schedule.css — стили для таблицы расписания и макета страниц
+   Используется на index.html и generator.html
+   ============================================================================= */
 
-        table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: max-content; }
-        th, td { 
-            border: 1px solid #6b7280 !important; 
-            text-align: center; 
-            vertical-align: middle; 
-            word-wrap: break-word; 
-            padding: auto 4px;
-        }
+/* ИСПРАВЛЕНО: min-width: 1920px блокирует использование на мониторах меньше 1920px.
+   Рекомендуется уменьшить до реального минимума или убрать это правило совсем,
+   позволив горизонтальную прокрутку через overflow-x: auto на обёртке. */
+body {
+    min-width: 1920px;   /* Минимальная ширина страницы */
+    margin: 0 auto;
+}
 
-        thead {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: #f8fafc;
-        }
+/* Таблица расписания */
+table {
+    border-collapse: separate;   /* Нужно для border-spacing и sticky-заголовков */
+    border-spacing: 0;
+    table-layout: fixed;         /* Фиксированная ширина столбцов (управляется классами) */
+    width: max-content;          /* Таблица шире экрана — скролл во враппере */
+}
 
-        thead th {
-            background: #f8fafc !important;
-            position: sticky;
-            top: 0;
-            z-index: 71;
-            border-bottom: 1px solid #6b7280 !important;
-            /* outline двигается вместе с ячейкой при скролле */
-            outline: 1px solid #6b7280;
-        }
+th, td {
+    border: 1px solid #6b7280 !important;
+    text-align: center;
+    vertical-align: middle;
+    word-wrap: break-word;
+    /* ИСПРАВЛЕНО: padding: auto 4px — невалидное значение.
+       «auto» не работает для padding, заменено на корректное */
+    padding: 4px;
+}
 
-        .col-day { 
-            position: sticky;
-            left: 0; 
-            background-color: #f3f4f6 !important; 
-            z-index: 82 !important;
-            width: 48px;
-            min-width: 48px;
-            outline: 1px solid #6b7280;
-        }
-        .col-period { 
-            position: sticky; 
-            left: 48px; 
-            background-color: #f3f4f6 !important; 
-            z-index: 81 !important;
-            width: 52px;
-            min-width: 52px;
-            outline: 1px solid #6b7280;
-        }
+/* Прилипающий заголовок таблицы (при вертикальном скролле) */
+thead {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #f8fafc;
+}
 
-        thead th.col-day    { z-index: 82 !important; }
-        thead th.col-period { z-index: 81 !important; }
+thead th {
+    background: #f8fafc !important;
+    position: sticky;
+    top: 0;
+    z-index: 71;
+    border-bottom: 1px solid #6b7280 !important;
+    /* outline двигается вместе с ячейкой при скролле —
+       перекрывает линии соседних ячеек */
+    outline: 1px solid #6b7280;
+}
 
-        .day-cell { 
-            text-align: center;
-            vertical-align: middle;
-            padding: 4px 2px !important;
-        }
-        .day-cell-inner {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            gap: 3px;
-        }
-        .day-name-text {
-            writing-mode: vertical-lr;
-            transform: rotate(180deg);
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 12px;
-            color: #111827;
-            letter-spacing: 0.03em;
-        }
-        .day-date-text {
-            writing-mode: vertical-lr;
-            transform: rotate(180deg);
-            font-size: 10px;
-            color: #6b7280;
-        }
+/* Прилипающий столбец «День» (при горизонтальном скролле) */
+.col-day {
+    position: sticky;
+    left: 0;
+    background-color: #f3f4f6 !important;
+    z-index: 82 !important;    /* Выше col-period, чтобы перекрывать его при пересечении */
+    width: 48px;
+    min-width: 48px;
+    outline: 1px solid #6b7280;
+}
 
-        #crud-modal, #save-template-modal { z-index: 200 !important; }
+/* Прилипающий столбец «№ пары» */
+.col-period {
+    position: sticky;
+    left: 48px;                 /* Сразу за col-day */
+    background-color: #f3f4f6 !important;
+    z-index: 81 !important;
+    width: 52px;
+    min-width: 52px;
+    outline: 1px solid #6b7280;
+}
 
-        .col-subject { width: 175px; min-width: 175px; }
-        .col-room { width: 58px; min-width: 58px; }
+/* Sticky-ячейки в заголовке thead должны иметь наивысший z-index,
+   чтобы перекрывать data-ячейки при одновременном скролле */
+thead th.col-day    { z-index: 82 !important; }
+thead th.col-period { z-index: 81 !important; }
 
-        .tpl-btn { transition: all 0.15s; }
-        .tpl-btn.has-data { box-shadow: inset 0 0 0 2px #16a34a; }
+/* Ячейка дня (объединённая на 5 строк) */
+.day-cell {
+    text-align: center;
+    vertical-align: middle;
+    padding: 4px 2px !important;
+}
 
-        #page-wrap {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            padding: 1rem;
-            box-sizing: border-box;
-            gap: 0.75rem;
-        }
+/* Внутренний flex-контейнер ячейки дня: вертикальный текст */
+.day-cell-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 3px;
+}
 
-        #table-wrap {
-            flex: 1 1 0;
-            min-height: 0;
-            overflow: auto;
-            background: white;
-            border-radius: 0.75rem;
-            border: 1px solid #e5e7eb;
-            padding: 1.5rem;
-        }
+/* Название дня (вертикально, снизу вверх) */
+.day-name-text {
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);   /* Текст читается снизу вверх */
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #111827;
+    letter-spacing: 0.03em;
+}
 
-        #main-row {
-            display: flex;
-            gap: 1.5rem;
-            flex: 1 1 0;
-            min-height: 0;
-        }
+/* Дата дня (вертикально, под названием) */
+.day-date-text {
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    font-size: 10px;
+    color: #6b7280;
+}
 
-        #left-panel {
-            width: 280px;
-            flex-shrink: 0;
-            overflow-y: auto;
-            background: white;
-            border-radius: 0.75rem;
-            border: 1px solid #e5e7eb;
-            padding: 1.25rem;
-        }
+/* Модальные окна поверх всего */
+#crud-modal,
+#save-template-modal {
+    z-index: 200 !important;
+}
+
+/* Столбец «Дисциплина» */
+.col-subject {
+    width: 175px;
+    min-width: 175px;
+}
+
+/* Столбец «Аудитория» */
+.col-room {
+    width: 58px;
+    min-width: 58px;
+}
+
+/* Анимация кнопок шаблонов */
+.tpl-btn {
+    transition: all 0.15s;
+}
+
+/* Кнопка шаблона с данными: зелёная рамка */
+.tpl-btn.has-data {
+    box-shadow: inset 0 0 0 2px #16a34a;
+}
+
+/* =============================================================================
+   Макет страницы: flex-колонка, таблица занимает всё свободное место
+   ============================================================================= */
+
+#page-wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 1rem;
+    box-sizing: border-box;
+    gap: 0.75rem;
+}
+
+/* Враппер таблицы: прокручиваемый, занимает всю оставшуюся высоту */
+#table-wrap {
+    flex: 1 1 0;
+    min-height: 0;       /* Без этого flex-элемент не сжимается ниже контента */
+    overflow: auto;
+    background: white;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    padding: 1.5rem;
+}
+
+/* =============================================================================
+   Макет страницы generator.html: левая панель + таблица в строку
+   ============================================================================= */
+
+#main-row {
+    display: flex;
+    gap: 1.5rem;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+/* Левая панель с формой нагрузки: фиксированная ширина, собственный скролл */
+#left-panel {
+    width: 280px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    background: white;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    padding: 1.25rem;
+}

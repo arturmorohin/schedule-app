@@ -4,16 +4,18 @@ services:
     image: postgres:16
     container_name: schedule-postgres
     restart: always
+    env_file:
+      - .env
     environment:
-      POSTGRES_USER: schedule_user
-      POSTGRES_PASSWORD: "0907"
-      POSTGRES_DB: schedule_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks:
       - schedule-net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U schedule_user -d schedule_db"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
       timeout: 5s
       retries: 15
@@ -23,6 +25,8 @@ services:
       context: .
     container_name: schedule-app
     restart: always
+    env_file:
+      - .env
     depends_on:
       postgres:
         condition: service_healthy
