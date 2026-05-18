@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <title>Автогенератор расписания</title>
     <link rel="shortcut icon" href="/static/images/logo.png" type="image/x-icon">
-    </static/js/tailwind.js"></script>
-    <link rel="styles/static/css/schedule.css">
+    <!-- ИСПРАВЛЕНО: был сломан тег <script> (написано как </static/...>) -->
+    <script src="/static/js/tailwind.js"></script>
+    <!-- ИСПРАВЛЕНО: был сломан тег <link> (rel="styles/static/...") -->
+    <link rel="stylesheet" href="../static/css/schedule.css">
 </head>
 <body class="bg-gray-100 font-sans">
     <div id="page-wrap">
 
-        <!-- Единая верхняя панель (как на главной, без кнопок Справочники/Очистить/Автогенератор) -->
+        <!-- Единая верхняя панель -->
         <div class="bg-white px-4 py-3 rounded-xl shadow-sm flex flex-wrap items-center gap-3 border border-gray-200 flex-shrink-0">
 
             <!-- Шаблоны: кнопки с крестиком очистки -->
@@ -44,7 +46,7 @@
             <button onclick="openSaveTemplateModal()"
                 class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-bold">Сохранить шаблон</button>
 
-            <!-- Кнопки действий: только «На главную» и «Выгрузить в Excel» -->
+            <!-- Кнопки действий: «На главную» и «Скачать Excel» -->
             <div class="flex items-center gap-2 ml-auto">
                 <a href="/" class="bg-gray-600 text-white px-4 py-2 rounded-lg font-bold text-sm">← На главную</a>
                 <button id="generator-excel-btn" class="bg-green-600 text-white px-5 py-2 rounded-lg font-bold text-sm hover:bg-green-700">Скачать Excel</button>
@@ -54,7 +56,7 @@
         <!-- Основной ряд: левая панель + таблица -->
         <div id="main-row">
 
-            <!-- Левая панель -->
+            <!-- Левая панель: форма учебной нагрузки -->
             <div id="left-panel">
                 <h2 class="text-sm font-bold text-gray-700 mb-4">Задать учебную нагрузку</h2>
                 <form id="req-form" class="space-y-4">
@@ -76,22 +78,32 @@
                     </div>
                     <div>
                         <label class="text-xs font-bold text-gray-500 uppercase">Количество пар</label>
-                        <input type="number" id="req-count" min="1" max="23" value="2" class="w-full rounded-lg border p-2.5 text-sm" required>
+                        <input type="number" id="req-count" min="1" max="23" value="2"
+                               class="w-full rounded-lg border p-2.5 text-sm" required>
                     </div>
-                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-medium transition">+ Добавить в план</button>
+                    <button type="submit"
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-medium transition">
+                        + Добавить в план
+                    </button>
                 </form>
 
                 <div class="mt-6">
                     <h3 class="text-sm font-semibold mb-2">Текущий план:</h3>
                     <div id="req-list" class="space-y-2 max-h-64 overflow-y-auto text-sm"></div>
                     <div class="mt-4 flex flex-col gap-2">
-                        <button id="btn-append" class="hidden bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg font-medium">Добавить к существующему расписанию</button>
-                        <button id="btn-rebuild" class="hidden bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg font-medium">Перегенерировать с нуля</button>
+                        <button id="btn-append"
+                            class="hidden bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg font-medium">
+                            Добавить к существующему расписанию
+                        </button>
+                        <button id="btn-rebuild"
+                            class="hidden bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg font-medium">
+                            Перегенерировать с нуля
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Таблица растягивается до конца экрана -->
+            <!-- Таблица расписания -->
             <div id="table-wrap">
                 <table class="text-xs text-black">
                     <thead id="table-head" class="bg-gray-50 font-bold"></thead>
@@ -125,6 +137,8 @@
                 disabled>Сохранить</button>
         </div>
     </div>
-    </static/js/generator.js"></script>
+
+    <!-- ИСПРАВЛЕНО: был сломан тег <script> (написано как </static/...>) -->
+    <script src="/static/js/generator.js"></script>
 </body>
 </html>

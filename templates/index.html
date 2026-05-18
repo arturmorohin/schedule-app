@@ -4,35 +4,42 @@
     <meta charset="UTF-8">
     <title>Конструктор расписания</title>
     <link rel="shortcut icon" href="/static/images/logo.png" type="image/x-icon">
-    <script src="../static/js/tailwind.js"></script>
+    <!-- ИСПРАВЛЕНО: путь ../static/js/tailwind.js → /static/js/tailwind.js
+         Относительный путь «../static» не работает при серверном роутинге FastAPI -->
+    <script src="/static/js/tailwind.js"></script>
     <link rel="stylesheet" href="/static/css/schedule.css">
 </head>
 <body class="bg-gray-100 font-sans">
     <div id="page-wrap">
- 
+
         <!-- Единая верхняя панель -->
         <div class="bg-white px-4 py-3 rounded-xl shadow-sm flex flex-wrap items-center gap-3 border border-gray-200 flex-shrink-0">
-            <!-- Шаблоны -->
+
+            <!-- Шаблоны расписания (4 слота) -->
             <span class="text-sm font-bold text-gray-500 tracking-wide">Шаблоны:</span>
             <div class="flex items-center gap-1">
+                <!-- Шаблон 1 -->
                 <div class="relative inline-flex flex-col items-center">
                     <button id="tpl-1" onclick="loadTemplate(1)"
                         class="tpl-btn w-10 h-10 rounded-lg border-2 border-gray-300 font-bold text-gray-700 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50">1</button>
                     <button onclick="clearTemplate(1)" title="Очистить шаблон 1"
                         class="tpl-clear-btn absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-gray-400 hover:bg-red-500 text-white text-[10px] leading-none flex items-center justify-center hidden">✕</button>
                 </div>
+                <!-- Шаблон 2 -->
                 <div class="relative inline-flex flex-col items-center">
                     <button id="tpl-2" onclick="loadTemplate(2)"
                         class="tpl-btn w-10 h-10 rounded-lg border-2 border-gray-300 font-bold text-gray-700 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50">2</button>
                     <button onclick="clearTemplate(2)" title="Очистить шаблон 2"
                         class="tpl-clear-btn absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-gray-400 hover:bg-red-500 text-white text-[10px] leading-none flex items-center justify-center hidden">✕</button>
                 </div>
+                <!-- Шаблон 3 -->
                 <div class="relative inline-flex flex-col items-center">
                     <button id="tpl-3" onclick="loadTemplate(3)"
                         class="tpl-btn w-10 h-10 rounded-lg border-2 border-gray-300 font-bold text-gray-700 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50">3</button>
                     <button onclick="clearTemplate(3)" title="Очистить шаблон 3"
                         class="tpl-clear-btn absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-gray-400 hover:bg-red-500 text-white text-[10px] leading-none flex items-center justify-center hidden">✕</button>
                 </div>
+                <!-- Шаблон 4 -->
                 <div class="relative inline-flex flex-col items-center">
                     <button id="tpl-4" onclick="loadTemplate(4)"
                         class="tpl-btn w-10 h-10 rounded-lg border-2 border-gray-300 font-bold text-gray-700 hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50">4</button>
@@ -43,35 +50,39 @@
             <button onclick="openSaveTemplateModal()"
                 class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-bold">Сохранить шаблон</button>
 
-            <!-- Выбор даты недели -->
+            <!-- Выбор даты начала недели (понедельник) -->
             <div class="flex items-center gap-2">
                 <label class="text-sm font-bold text-gray-500">Пн:</label>
                 <input type="date" id="week-start-input"
                     class="border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:border-indigo-500"
                     onchange="onWeekStartChange()">
-                <span id="week-range-display" class="text-sm font-semibold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-200 whitespace-nowrap"></span>
+                <!-- Отображение диапазона: «Пн - Сб, дд.мм.гг – дд.мм.гг» -->
+                <span id="week-range-display"
+                    class="text-sm font-semibold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-200 whitespace-nowrap"></span>
             </div>
 
-            <!-- Кнопки действий — прижаты к Excel -->
+            <!-- Кнопки действий (прижаты вправо) -->
             <div class="flex items-center gap-2 ml-auto">
                 <a href="/dictionaries.html" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-bold text-sm">Справочники</a>
-                <a href="/generator.html" class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold text-sm">Генерация</a>
-                <button id="clear-all-btn" class="bg-red-600 text-white px-3 py-2 rounded-lg text-sm hover:bg-red-700 font-bold">Очистить сетку</button>
-                <button id="generator-excel-btn" class="bg-green-600 text-white px-5 py-2 rounded-lg font-bold text-sm hover:bg-green-700">Скачать Excel</button>
+                <a href="/generator.html"    class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold text-sm">Генерация</a>
+                <button id="clear-all-btn"
+                    class="bg-red-600 text-white px-3 py-2 rounded-lg text-sm hover:bg-red-700 font-bold">Очистить сетку</button>
+                <button id="generator-excel-btn"
+                    class="bg-green-600 text-white px-5 py-2 rounded-lg font-bold text-sm hover:bg-green-700">Скачать Excel</button>
             </div>
         </div>
- 
-        <!-- Таблица растягивается до конца экрана -->
+
+        <!-- Таблица расписания (растягивается до конца экрана) -->
         <div id="table-wrap">
             <table class="text-xs text-black">
                 <thead id="table-head" class="bg-gray-50 font-bold"></thead>
                 <tbody id="table-body"></tbody>
             </table>
         </div>
- 
+
     </div>
- 
-    <!-- Модальное окно редактирования занятия -->
+
+    <!-- Модальное окно: создание / редактирование занятия -->
     <div id="crud-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
         <div class="bg-white rounded-xl shadow-lg p-6 w-full max-w-md border">
             <div class="flex justify-between items-center mb-4">
@@ -95,28 +106,45 @@
                     <div>
                         <label class="block text-xs font-bold text-gray-500 uppercase">Пара</label>
                         <select id="modal-period" class="w-full rounded-lg border p-2 bg-gray-50" required>
-                            <option value="1">1</option><option value="2">2</option>
-                            <option value="3">3</option><option value="4">4</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
                             <option value="5">5</option>
                         </select>
                     </div>
                 </div>
-                <div><label class="block text-xs font-bold text-gray-500 uppercase">Группа</label><select id="modal-group" class="w-full rounded-lg border p-2 bg-gray-50" required></select></div>
-                <div><label class="block text-xs font-bold text-gray-500 uppercase">Дисциплина</label><select id="modal-subject" class="w-full rounded-lg border p-2 bg-gray-50" required></select></div>
-                <div><label class="block text-xs font-bold text-gray-500 uppercase">Преподаватель</label><select id="modal-teacher" class="w-full rounded-lg border p-2 bg-gray-50" required></select></div>
-                <div><label class="block text-xs font-bold text-gray-500 uppercase">Аудитория</label><select id="modal-room" class="w-full rounded-lg border p-2 bg-gray-50" required></select></div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase">Группа</label>
+                    <select id="modal-group" class="w-full rounded-lg border p-2 bg-gray-50" required></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase">Дисциплина</label>
+                    <select id="modal-subject" class="w-full rounded-lg border p-2 bg-gray-50" required></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase">Преподаватель</label>
+                    <select id="modal-teacher" class="w-full rounded-lg border p-2 bg-gray-50" required></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase">Аудитория</label>
+                    <select id="modal-room" class="w-full rounded-lg border p-2 bg-gray-50" required></select>
+                </div>
                 <div class="flex justify-between items-center pt-2">
-                    <button type="button" id="modal-delete-btn" class="bg-red-500 text-white px-4 py-2 rounded-lg font-medium hidden">Удалить</button>
+                    <button type="button" id="modal-delete-btn"
+                        class="bg-red-500 text-white px-4 py-2 rounded-lg font-medium hidden">Удалить</button>
                     <div class="flex gap-2 ml-auto">
-                        <button type="button" onclick="closeModal()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg">Отмена</button>
-                        <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-medium">Сохранить</button>
+                        <button type="button" onclick="closeModal()"
+                            class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg">Отмена</button>
+                        <button type="submit"
+                            class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-medium">Сохранить</button>
                     </div>
                 </div>
             </form>
         </div>
     </div>
- 
-    <!-- Модальное окно сохранения шаблона -->
+
+    <!-- Модальное окно: выбор слота для сохранения шаблона -->
     <div id="save-template-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
         <div class="bg-white rounded-xl shadow-lg p-6 w-80 border">
             <div class="flex justify-between items-center mb-4">
@@ -139,7 +167,7 @@
                 disabled>Сохранить</button>
         </div>
     </div>
- 
+
     <script src="/static/js/index.js"></script>
 </body>
 </html>
